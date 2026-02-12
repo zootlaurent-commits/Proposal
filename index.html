@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Valentine's Day Proposal</title>
+<style>
+body { margin:0; padding:0; font-family: 'Comic Sans MS', cursive; background:#ffe6e6; display:flex; justify-content:center; align-items:center; height:100vh; flex-direction:column; text-align:center; overflow:hidden; }
+h1 { color:#ff4d6d; font-size:3em; margin-bottom:30px; animation:pulse 1s infinite alternate; }
+@keyframes pulse { from {transform:scale(1);} to {transform:scale(1.1);} }
+.button-container { display:flex; gap:30px; }
+button { background:#ff4d6d; border:none; color:white; padding:15px 30px; font-size:1.5em; cursor:pointer; border-radius:10px; transition:transform 0.2s, background-color 0.2s; position:relative; }
+button:hover { background:#ff1a4d; transform:scale(1.1); }
+#response { margin-top:30px; font-size:2em; color:#ff1a4d; }
+</style>
+</head>
+<body>
+<h1>💖 Will You Be My Valentine? 💖</h1>
+<div class="button-container">
+<button id="yesButton">Yes 💘</button>
+<button id="noButton">No 😢</button>
+</div>
+<div id="response"></div>
+<script>
+const yesButton = document.getElementById('yesButton');
+const noButton = document.getElementById('noButton');
+const response = document.getElementById('response');
+let noClicks = 0;
+yesButton.addEventListener('click', () => {
+    response.textContent = "Yay! 💖 I'm so happy!";
+    document.querySelectorAll('button').forEach(btn => btn.style.display='none');
+});
+noButton.addEventListener('click', () => {
+    noClicks++;
+    const newYes = document.createElement('button');
+    newYes.textContent = "Yes 💘";
+    newYes.style.position='absolute';
+    newYes.style.left=Math.random()*(window.innerWidth-100)+'px';
+    newYes.style.top=Math.random()*(window.innerHeight-50)+'px';
+    newYes.style.backgroundColor='#ff4d6d';
+    newYes.style.color='white';
+    newYes.style.padding='10px 20px';
+    newYes.style.borderRadius='10px';
+    newYes.style.fontSize='1.2em';
+    newYes.style.cursor='pointer';
+    newYes.addEventListener('click', () => {
+        response.textContent = "Yay! 💖 You said YES!";
+        document.querySelectorAll('button').forEach(btn => btn.style.display='none');
+    });
+    document.body.appendChild(newYes);
+    const x=Math.random()*(window.innerWidth-noButton.offsetWidth);
+    const y=Math.random()*(window.innerHeight-noButton.offsetHeight);
+    noButton.style.position='absolute';
+    noButton.style.left=x+'px';
+    noButton.style.top=y+'px';
+});
+</script>
+</body>
+</html>

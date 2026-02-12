@@ -1,0 +1,53 @@
+body {
+    margin: 0;
+    padding: 0;
+    font-family: 'Comic Sans MS', cursive, sans-serif;
+    background: #ffe6e6;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    flex-direction: column;
+    text-align: center;
+    overflow: hidden;
+}
+
+h1 {
+    color: #ff4d6d;
+    font-size: 3em;
+    margin-bottom: 30px;
+    animation: pulse 1s infinite alternate;
+}
+
+@keyframes pulse {
+    from { transform: scale(1); }
+    to { transform: scale(1.1); }
+}
+
+.button-container {
+    display: flex;
+    gap: 30px;
+}
+
+button {
+    background-color: #ff4d6d;
+    border: none;
+    color: white;
+    padding: 15px 30px;
+    font-size: 1.5em;
+    cursor: pointer;
+    border-radius: 10px;
+    transition: transform 0.2s, background-color 0.2s;
+    position: relative;
+}
+
+button:hover {
+    background-color: #ff1a4d;
+    transform: scale(1.1);
+}
+
+#response {
+    margin-top: 30px;
+    font-size: 2em;
+    color: #ff1a4d;
+}
